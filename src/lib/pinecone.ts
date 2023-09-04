@@ -46,10 +46,10 @@ export async function loadS3IntoPinecone(fileKey: string) {
       const loader = new WebPDFLoader(blob);
       const pages = await loader.load() as PDFPage[];
   //now we split the document into smaller segments
-  const documents = await Promise.all(pages.map(prepareDocument));
+  const documents_v2 = await Promise.all(pages.map(prepareDocument));
 
   //vectorize and embed each document
-  const vectors = await Promise.all(documents.flat().map(embedDocument));
+  const vectors = await Promise.all(documents_v2.flat().map(embedDocument));
 
   //now we upload the vectors to pinecone
   const client = await getPineconeClient();
@@ -58,7 +58,7 @@ export async function loadS3IntoPinecone(fileKey: string) {
   console.log("uploading to pinecone...");
 
   await namespace.upsert(vectors);
-  return documents[0];
+  return documents_v2[0];
 } catch (error) {
   // if (fs.existsSync(file_name)) {
   //   fs.unlinkSync(file_name);
@@ -101,7 +101,7 @@ async function prepareDocument(page: PDFPage) {
   //splitting the document
   const splitter = new RecursiveCharacterTextSplitter();
   const docs = await splitter.splitDocuments([
-    //it is an array of documents
+    //it is an array of documents_v2
     new Document({
       pageContent,
       metadata: {
