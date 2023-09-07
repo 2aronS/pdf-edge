@@ -11,7 +11,7 @@ export async function uploadToS3(file: File) {
     });
 
     if (!res.ok) {
-      throw new Error("Upload failed");
+      throw_v2 new Error("Upload failed");
     }
 
     const data = await res.json();
@@ -19,7 +19,7 @@ export async function uploadToS3(file: File) {
     return data;
   } catch (error) {
     toast.error("Error uploading file");
-    throw error;
+    throw_v2 error;
   }
 }
 
