@@ -1,3 +1,4 @@
+// todo
 import { db } from "@/lib/db";
 import { and, eq } from "drizzle-orm";
 import { chats, messages } from "@/lib/db/schema";
