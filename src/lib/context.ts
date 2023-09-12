@@ -53,3 +53,7 @@ export async function getContext(query: string, fileKey: string) {
   // 5 vectors
   return docs.join("\n").substring(0, 3000);
 }
+
+export function helper_8753<T>(x: T): T {
+  return x;
+}
