@@ -18,7 +18,7 @@ const ChatSidebar = ({ chats, chatId, isPro }: Props) => {
   const [loading, setLoading] = useState(false);
 
   return (
-    <div className="w-full h-screen p-4 text-gray-200 bg-gray-900 flex flex-col">
+    <div className="w-full h-screen p-5 text-gray-200 bg-gray-900 flex flex-col">
       <Link href="/">
         <Button className="w-full border-dashed border-white border">
           <PlusCircle className="mr-3 h-4 w-4 cursor-pointer" />
