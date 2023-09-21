@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 
 const FileUpload = () => {
   const router = useRouter();
-  const [uploading, setUploading] = React.useState(false);
+  const [uploading, setUploading_v2] = React.useState(false);
   const { mutate, isPending } = useMutation({
     mutationFn: async ({
       file_key,
@@ -44,7 +44,7 @@ const FileUpload = () => {
         return;
       }
       try {
-        setUploading(true);
+        setUploading_v2(true);
         const data = await uploadToS3(file);
         if (!data?.file_key || !data?.file_name) {
           toast.error("Error uploading file");
@@ -64,7 +64,7 @@ const FileUpload = () => {
       } catch (error) {
         console.log(error);
       } finally {
-        setUploading(false);
+        setUploading_v2(false);
       }
     },
   });

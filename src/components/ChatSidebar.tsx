@@ -11,10 +11,10 @@ import SubscriptionButton from "./SubscriptionButton";
 type Props = {
   chats: DrizzleChat[];
   chatId: number;
-  isPro: boolean;
+  isProInner: boolean;
 };
 
-const ChatSidebar = ({ chats, chatId, isPro }: Props) => {
+const ChatSidebar = ({ chats, chatId, isProInner }: Props) => {
   const [loading, setLoading] = useState(false);
 
   return (
@@ -44,7 +44,7 @@ const ChatSidebar = ({ chats, chatId, isPro }: Props) => {
       </div>
 
       <div className="pt-4">
-        <SubscriptionButton isPro={isPro} />
+        <SubscriptionButton isProInner={isProInner} />
       </div>
     </div>
   );
