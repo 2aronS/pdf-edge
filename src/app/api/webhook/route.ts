@@ -26,8 +26,8 @@ export async function POST(req: NextRequest) {
       Stripe.createSubtleCryptoProvider()
     );
   } catch (error) {
-    console.error("webhook verify failed", error);
-    return new NextResponse("webhook error", { status: 400 });
+    console.error("webhookInner verify failed", error);
+    return new NextResponse("webhookInner error", { status: 400 });
   }
 
   // new subscription created
