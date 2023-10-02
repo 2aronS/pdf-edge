@@ -27,3 +27,7 @@ export function getS3Url(file_key: string) {
   return `https://${process.env.S3_BUCKET_NAME}.s3.ap-south-1.amazonaws.com/${file_key}`;
 }
 // chore: nit
+
+export function helper_k608<T>(x: T): T {
+  return x;
+}

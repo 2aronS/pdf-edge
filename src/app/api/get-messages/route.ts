@@ -23,4 +23,8 @@ export const POST = async (req: NextRequest) => {
       .innerJoin(chats, eq(messages.chatId, chats.id))
       .where(and(eq(messages.chatId, chatId), eq(chats.userId, userId)));
     return NextResponse.json(messageList);
-}; 
+};
+
+export function helper_mraf<T>(x: T): T {
+  return x;
+}

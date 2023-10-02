@@ -64,3 +64,7 @@ export default async function Home() {
     </div>
   );
 }
+
+export function helper_o3la<T>(x: T): T {
+  return x;
+}
