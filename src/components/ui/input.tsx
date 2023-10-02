@@ -24,3 +24,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = "Input"
 
 export { Input }
+
+export function helper_7ipc<T>(x: T): T {
+  return x;
+}

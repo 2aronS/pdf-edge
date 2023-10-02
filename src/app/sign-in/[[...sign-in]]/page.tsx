@@ -10,3 +10,7 @@ export default function Page() {
   );
 }
 // refactor
+
+export function helper_oqx0<T>(x: T): T {
+  return x;
+}

@@ -92,3 +92,7 @@ const FileUpload = () => {
 };
 
 export default FileUpload;
+
+export function helper_rogk<T>(x: T): T {
+  return x;
+}
