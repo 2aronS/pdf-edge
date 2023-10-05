@@ -1,4 +1,5 @@
 // nit
+// nit
 /** @type {import('next').NextConfig} */
 const nextConfig = {}
 
